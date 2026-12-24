@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance <em>CRM</em> — Nilesh Bugalia</title><meta name="description" content="Clients, projects, invoices and follow-ups — your freelance business system.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#070707;color:#fff}
+header{padding:56px 6vw 20px}h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.9;margin:.1em 0;letter-spacing:-.04em}h1 em{color:#ff1e1e;font-style:normal}
+p{color:#aaa;max-width:680px;line-height:1.6}main{padding:20px 6vw 70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#111;border:1px solid #262626;border-radius:20px;padding:24px}.card:hover{border-color:#ff1e1e}
+input,select,button{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:#fff;margin:6px 0}
+button{background:#ff1e1e;border:0;font-weight:800;cursor:pointer}b.big{font-size:2.2rem}small{color:#888}li{margin:8px 0;color:#ccc}
+.bar{height:10px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ff1e1e}
+</style></head><body><header><small>NILESH BUGALIA · BIKANER</small><h1>Freelance <em>CRM</em></h1><p>Clients, projects, invoices and follow-ups — your freelance business system.</p></header><main><section class="card"><h2>Add client project</h2><input id="client" placeholder="Client name"><input id="proj" placeholder="Project"><input id="amt" type="number" placeholder="Amount ₹">
+<select id="status"><option>Lead</option><option>In progress</option><option>Delivered</option><option>Paid</option></select>
+<button onclick="addC()">Add</button><ul id="list"></ul></section>
+<section class="card"><h2>Pipeline</h2><b class="big" id="pipe">₹0</b><p>total pipeline value</p><p id="paid"></p></section>
+<section class="card"><h2>Follow-up rule</h2><p>Reply within 24 hours. Send progress every 2 days. Invoice on delivery day. Ask for testimonial after payment.</p></section></main>
+<script>const $=id=>document.getElementById(id);let items=JSON.parse(localStorage.getItem('crm')||'[]');
+function render(){$('list').innerHTML=items.slice(-10).reverse().map(i=>`<li><b>${i.client}</b> — ${i.proj} · ₹${i.amt.toLocaleString('en-IN')} · ${i.status}</li>`).join('');
+$('pipe').textContent='₹'+items.reduce((s,i)=>s+i.amt,0).toLocaleString('en-IN');
+$('paid').textContent='Paid: ₹'+items.filter(i=>i.status==='Paid').reduce((s,i)=>s+i.amt,0).toLocaleString('en-IN')}
+function addC(){const client=$('client').value.trim(),proj=$('proj').value.trim(),amt=+$('amt').value,status=$('status').value;if(!client||!proj||!amt)return;items.push({client,proj,amt,status});localStorage.setItem('crm',JSON.stringify(items));render()}render();</script></body></html>
