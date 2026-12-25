@@ -1,5 +1,7 @@
 # Freelance <em>CRM</em>
 
+> 🌐 **Live website:** [https://bits-beyond-ctrl.github.io/freelance-client-crm/](https://bits-beyond-ctrl.github.io/freelance-client-crm/) — quick look, no install needed.
+
 Clients, projects, invoices and follow-ups — your freelance business system.
 
 Built by **Nilesh Bugalia**. Private by design: data stays in your browser (localStorage), no account, no tracking.
